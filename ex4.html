@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 4</title>
+  <script src="randominteger.js"></script>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: auto; padding: 20px; }
+    button { margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Guess 1-100 in 10 Turns</h2>
+  <input id="g" type="number" min="1" max="100">
+  <button onclick="guess()">Guess</button>
+  <button onclick="init()">Restart</button>
+  <p id="msg"></p>
+  <p id="hist"></p>
+
+  <script>
+    let secret, left, past = [];
+
+    function init() {
+      secret = randomInt();
+      left = 10;
+      past = [];
+      document.getElementById('msg').textContent = 'Game started. Good luck!';
+      document.getElementById('hist').textContent = '';
+      document.getElementById('g').value = '';
+      document.getElementById('g').focus();
+    }
+
+    function guess() {
+      const v = Number(document.getElementById('g').value);
+      if (!v || v < 1 || v > 100) return alert('Enter 1-100');
+      past.push(v);
+      left--;
+      if (v === secret) {
+        document.getElementById('msg').textContent = `🎉 Correct in ${10 - left} turns!`;
+        left = 0;
+      } else if (left === 0) {
+        document.getElementById('msg').textContent = `😞 Game over. Number was ${secret}`;
+      } else {
+        document.getElementById('msg').textContent = (v < secret ? 'Too low' : 'Too high') + ` (${left} left)`;
+      }
+      document.getElementById('hist').textContent = 'Guesses: ' + past.join(', ');
+      document.getElementById('g').value = '';
+      document.getElementById('g').focus();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 2</title>
+</head>
+<body>
+  <h2>Navigator Snapshot</h2>
+  <ul id="nav"></ul>
+  <script>
+    const nav = navigator;
+    document.getElementById('nav').innerHTML=`
+      <li>User-Agent: ${nav.userAgent}</li>
+      <li>Platform: ${nav.platform}</li>
+      <li>Language: ${nav.language}</li>
+      <li>Online: ${nav.onLine ? 'Yes' : 'No'}</li>`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 3</title>
+  <script src="randominteger.js"></script>
+</head>
+<body>
+  <h2>Random 1-100</h2>
+  <button onclick="show()">Generate</button>
+  <p id="out"></p>
+
+  <script>
+    function show() {
+      document.getElementById('out').textContent = 'Value: ' + randomInt();
+    }
+  </script>
+</body>
+</html>
